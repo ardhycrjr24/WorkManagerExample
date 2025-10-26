@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:id="@+id/downloadLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Image Downloading Using Work Manager"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#4A148C"
+            android:layout_marginTop="48dp" />
+
+        <ImageView
+            android:id="@+id/imgDownload"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/download"
+            android:layout_marginTop="32dp"
+            android:contentDescription="@string/image_download" />
+
+        <Button
+            android:id="@+id/btnImageDownload"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/start_image_download"
+            android:backgroundTint="#6A1B9A"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="32dp"
+            android:paddingVertical="12dp"
+            app:cornerRadius="24dp" />
+
+        <Button
+            android:id="@+id/btnQueryWork"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/query_work_info"
+            android:backgroundTint="#6A1B9A"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:paddingVertical="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginHorizontal="32dp"
+            android:visibility="gone"
+            app:cornerRadius="24dp" />
+
+        <TextView
+            android:id="@+id/tvWorkInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/work_manager_info"
+            android:textSize="16sp"
+            android:textColor="#4A148C"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:layout_marginTop="24dp"
+            android:layout_gravity="center_horizontal" />
+    </LinearLayout>
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/animationView"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:visibility="gone"
+        app:lottie_rawRes="@raw/animation_download"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:layout_constraintTop_toBottomOf="@id/downloadLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp" />
+
+    <TextView
+        android:id="@+id/tvProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Progress 0%"
+        android:textSize="20sp"
+        android:textColor="#4A148C"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/animationView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
